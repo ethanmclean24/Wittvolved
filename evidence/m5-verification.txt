@@ -1,0 +1,51 @@
+Wittvolved M5 verification
+Work item WV-W07, https://github.com/ethanmclean24/Wittvolved/issues/15
+Local branch feat/m5-student-discovery, based on M4 047beb5
+Run date 2026-12-04. macOS 26.6.2 (arm64), Python 3.12.0, SQLite 3.42.0,
+PySide6 Essentials 6.12.1 in a clean virtual environment.
+
+Reproduce from the repository root
+  python -m pip install -r requirements.txt
+  QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
+
+Coverage
+  AC-WV-01  Three seeded clubs in name order.
+  AC-WV-02  Trimmed, case-insensitive name and tag matches, a substring,
+            blank search, and GUI feedback after a zero-result search.
+  AC-WV-03  All five profile fields in the SQLite-backed service and GUI.
+  AC-WV-04  Past excluded, exact-now included, chronological order, event-ID
+            tie-break, club scope, and event details. The GUI also shows the
+            empty-event state.
+  Initialization  Concurrent first opens seed once. Failed seeding rolls back
+                  and can be retried. Reopening retains existing rows and dates.
+
+Separate local launch check
+  Ran src.__main__.main with the Qt offscreen platform, redirecting the data
+  directory to a temporary folder. The window opened, showed three clubs,
+  displayed Chess Club and two upcoming events, and exited with status 0.
+  SQLite integrity_check returned ok. Inspected the captured Qt window.
+  An earlier native Cocoa launch aborted in the execution session with
+  pasteboard and macOS service connection errors. Ethan subsequently ran the
+  native desktop review and accepted AC-WV-01–04. See
+  evidence/m5-desktop-acceptance.md and its screenshots. The offscreen font
+  and size-hint warnings below did not fail tests.
+
+Actual full-suite output
+test_catalog_and_search (test_discovery.DiscoveryIntegrationTest.test_catalog_and_search) ... ok
+test_concurrent_initialization_seeds_once (test_discovery.DiscoveryIntegrationTest.test_concurrent_initialization_seeds_once) ... ok
+test_failed_seed_rolls_back_and_can_be_retried (test_discovery.DiscoveryIntegrationTest.test_failed_seed_rolls_back_and_can_be_retried) ... ok
+test_profile_has_all_five_fields (test_discovery.DiscoveryIntegrationTest.test_profile_has_all_five_fields) ... ok
+test_reopening_keeps_existing_data_and_seed_dates (test_discovery.DiscoveryIntegrationTest.test_reopening_keeps_existing_data_and_seed_dates) ... ok
+test_upcoming_order_exact_now_and_club_scope (test_discovery.DiscoveryIntegrationTest.test_upcoming_order_exact_now_and_club_scope) ... ok
+test_event_cutoff_includes_exact_start (test_domain.DiscoveryRulesTest.test_event_cutoff_includes_exact_start) ... ok
+test_keyword_matches_name_or_tag_only (test_domain.DiscoveryRulesTest.test_keyword_matches_name_or_tag_only) ... ok
+test_student_walkthrough (test_gui.DiscoveryGuiTest.test_student_walkthrough) ... qt.qpa.fonts: Populating font family aliases took 35 ms. Replace uses of missing font family "Sans Serif" with one that exists to avoid this cost.
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.242s
+
+OK
