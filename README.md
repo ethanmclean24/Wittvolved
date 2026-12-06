@@ -1,6 +1,6 @@
 # Wittvolved
 
-COMP 353 Team Project. The desktop prototype lets students browse and search fictional campus clubs, view club profiles, and find upcoming events.
+COMP 353 Team Project. Students can discover fictional campus clubs and upcoming events. Assigned club leaders can update club profiles and events.
 
 ## Run locally
 
@@ -13,16 +13,21 @@ python -m pip install -r requirements.txt
 python -m src
 ```
 
-The first launch creates and seeds `wittvolved.db` in Qt's per-user application data directory. Later launches reuse it. Sample event dates are relative to the first launch, so they can age out of the upcoming list. The demo uses one predefined student view in M5. The identity selector and writes are planned for M6.
+The first launch creates and seeds `wittvolved.db` in Qt's per-user application data directory. Later launches reuse it. Sample event dates are relative to the first launch, so they can age out of the upcoming list. The identity selector switches between two fictional demo identities. Sample Leader is assigned to Chess Club.
 
-## M5 walkthrough
+## Student walkthrough
 
 1. Start the app and confirm the catalog shows three clubs in name order.
 2. Search for ` CHESS `, `hess`, or `games`. Each should return Chess Club. Search for `zzzz` to see the no-match message, then clear the query and search again to restore the catalog.
 3. Select Chess Club to see its name, description, tags, activity status, and contact. On a fresh demo database, its earlier upcoming meetup appears first and its past practice is hidden.
 4. Select Photography Club to see how a club with no upcoming events is displayed.
 
-Run the walkthrough in a normal desktop session with `python -m src`. Record what you observe in the [M5 desktop acceptance record](evidence/m5-desktop-acceptance.md). That record lists the expected outcomes and screenshot filenames.
+## M6 leader walkthrough
+
+1. Select **Sample Leader** and open Chess Club. Use **Edit profile** to update its description, tags, activity status, and contact information.
+2. Select **Add event**. Try saving with an empty title and a location, then enter a title and save with a future date and time. Select the new event and use **Edit selected event** to change its location.
+3. Open Hiking Club as Sample Leader. Editing controls are unavailable. Switch to **Sample Student**, reopen Chess Club, and confirm the profile and the single event with its updated location.
+4. Quit and relaunch the app, then reopen Chess Club as Sample Student to verify the saved changes. Record your observations in the [M6 desktop acceptance record](evidence/m6-desktop-acceptance.md).
 
 ## Verify
 
@@ -31,8 +36,10 @@ python -m unittest discover -s tests -v
 QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -p 'test_gui.py' -v
 ```
 
-The first command runs the full suite, including the Qt test. The second runs the Qt walkthrough by itself with the offscreen platform. Tests use temporary databases and a fixed clock.
+The first command runs the full suite. The second runs the Qt walkthroughs with the offscreen platform. Tests use temporary databases and a fixed clock.
 
+- [M6 implementation report](docs/m6-implementation-cycle-2/M6_Wittvolved.pdf)
+- [M6 automated verification log](evidence/m6-verification.txt)
+- [M6 work item WV-W08](https://github.com/ethanmclean24/Wittvolved/issues/16)
 - [M5 implementation report](docs/m5-implementation-cycle-1/M5_Wittvolved.pdf)
-- [M5 automated verification log](evidence/m5-verification.txt)
-- [M5 work item WV-W07](https://github.com/ethanmclean24/Wittvolved/issues/15)
+- [M5 desktop acceptance record](evidence/m5-desktop-acceptance.md)
