@@ -38,6 +38,24 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -p 'test_gui.py' 
 
 The first command runs the full suite. The second runs the Qt walkthroughs with the offscreen platform. Tests use temporary databases and a fixed clock.
 
+## M7 quality evidence
+
+Run the workload from the repository root after activating the virtual environment.
+
+```sh
+python -m performance.run load --output evidence/load.csv
+python -m performance.run stress --output evidence/stress.csv
+```
+
+Each scenario uses a disposable SQLite database. The benchmark measures catalog search and event creation through the application service.
+
+- [M7 implementation report](docs/m7-testing-quality/M7_Wittvolved.pdf)
+- [M7 requirements-to-test matrix](docs/m7-testing-quality/TEST_PLAN.md)
+- [Evidence and reproduction commands](evidence/README.md)
+- [M7 work item WV-W09](https://github.com/ethanmclean24/Wittvolved/issues/17)
+
+## Earlier milestones
+
 - [M6 implementation report](docs/m6-implementation-cycle-2/M6_Wittvolved.pdf)
 - [M6 automated verification log](evidence/m6-verification.txt)
 - [M6 work item WV-W08](https://github.com/ethanmclean24/Wittvolved/issues/16)
