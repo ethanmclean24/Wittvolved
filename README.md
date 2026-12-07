@@ -54,6 +54,13 @@ Each scenario uses a disposable SQLite database. The benchmark measures catalog 
 - [Evidence and reproduction commands](evidence/README.md)
 - [M7 work item WV-W09](https://github.com/ethanmclean24/Wittvolved/issues/17)
 
+## M8 dependability
+
+- [M8 dependability and security report](docs/m8-dependability-security/M8_Wittvolved.pdf)
+- [Backup and restore the demo database](docs/m8-dependability-security/BACKUP_RESTORE.md)
+- [M8 risk register](docs/m8-dependability-security/RISK_REGISTER.md)
+- [M8 verification](evidence/m8-verification.md)
+
 ## Earlier milestones
 
 - [M6 implementation report](docs/m6-implementation-cycle-2/M6_Wittvolved.pdf)
