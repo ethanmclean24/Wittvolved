@@ -1,0 +1,7 @@
+test_event_cutoff_includes_exact_start (test_domain.DiscoveryRulesTest.test_event_cutoff_includes_exact_start) ... ok
+test_keyword_matches_name_or_tag_only (test_domain.DiscoveryRulesTest.test_keyword_matches_name_or_tag_only) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

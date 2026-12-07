@@ -1,0 +1,18 @@
+test_catalog_and_search (test_discovery.DiscoveryIntegrationTest.test_catalog_and_search) ... ok
+test_concurrent_initialization_seeds_once (test_discovery.DiscoveryIntegrationTest.test_concurrent_initialization_seeds_once) ... ok
+test_failed_seed_rolls_back_and_can_be_retried (test_discovery.DiscoveryIntegrationTest.test_failed_seed_rolls_back_and_can_be_retried) ... ok
+test_profile_has_all_five_fields (test_discovery.DiscoveryIntegrationTest.test_profile_has_all_five_fields) ... ok
+test_reopening_keeps_existing_data_and_seed_dates (test_discovery.DiscoveryIntegrationTest.test_reopening_keeps_existing_data_and_seed_dates) ... ok
+test_upcoming_order_exact_now_and_club_scope (test_discovery.DiscoveryIntegrationTest.test_upcoming_order_exact_now_and_club_scope) ... ok
+test_denied_writes_leave_data_unchanged (test_leader_editing.LeaderEditingTest.test_denied_writes_leave_data_unchanged) ... ok
+test_failed_tag_replace_rolls_back_profile_and_preserves_tags (test_leader_editing.LeaderEditingTest.test_failed_tag_replace_rolls_back_profile_and_preserves_tags) ... ok
+test_invalid_create_and_update_report_field_and_preserve_data (test_leader_editing.LeaderEditingTest.test_invalid_create_and_update_report_field_and_preserve_data) ... ok
+test_leader_can_correct_past_event_and_student_then_sees_it (test_leader_editing.LeaderEditingTest.test_leader_can_correct_past_event_and_student_then_sees_it) ... ok
+test_student_reads_persisted_profile_and_single_updated_event (test_leader_editing.LeaderEditingTest.test_student_reads_persisted_profile_and_single_updated_event) ... ok
+test_reconciles_concurrent_successes_with_stored_events (test_performance.BenchmarkTest.test_reconciles_concurrent_successes_with_stored_events) ... ok
+test_workload_errors_are_counted_and_missing_writes_fail_reconciliation (test_performance.BenchmarkTest.test_workload_errors_are_counted_and_missing_writes_fail_reconciliation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.046s
+
+OK
