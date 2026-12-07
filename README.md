@@ -4,7 +4,7 @@ COMP 353 Team Project. Students can discover fictional campus clubs and upcoming
 
 ## Run locally
 
-Use Python 3.10 or newer on a desktop with Qt support.
+Use Python 3.10–3.15 and a desktop that supports the pinned PySide6 Essentials wheel in `requirements.txt`. The clean-checkout verification used Python 3.12 on macOS (arm64).
 
 ```sh
 python3 -m venv .venv
@@ -22,7 +22,7 @@ The first launch creates and seeds `wittvolved.db` in Qt's per-user application 
 3. Select Chess Club to see its name, description, tags, activity status, and contact. On a fresh demo database, its earlier upcoming meetup appears first and its past practice is hidden.
 4. Select Photography Club to see how a club with no upcoming events is displayed.
 
-## M6 leader walkthrough
+## Club leader walkthrough
 
 1. Select **Sample Leader** and open Chess Club. Use **Edit profile** to update its description, tags, activity status, and contact information.
 2. Select **Add event**. Try saving with an empty title and a location, then enter a title and save with a future date and time. Select the new event and use **Edit selected event** to change its location.
@@ -32,11 +32,11 @@ The first launch creates and seeds `wittvolved.db` in Qt's per-user application 
 ## Verify
 
 ```sh
-python -m unittest discover -s tests -v
+QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -v
 QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests -p 'test_gui.py' -v
 ```
 
-The first command runs the full suite. The second runs the Qt walkthroughs with the offscreen platform. Tests use temporary databases and a fixed clock.
+The first command runs the full suite. The second runs just the Qt walkthroughs. Both use the offscreen platform. Tests use temporary databases and a fixed clock.
 
 ## M7 quality evidence
 
@@ -60,6 +60,14 @@ Each scenario uses a disposable SQLite database. The benchmark measures catalog 
 - [Backup and restore the demo database](docs/m8-dependability-security/BACKUP_RESTORE.md)
 - [M8 risk register](docs/m8-dependability-security/RISK_REGISTER.md)
 - [M8 verification](evidence/m8-verification.md)
+
+## Release candidate
+
+The local demo uses one SQLite file and two selectable fictional identities. Keep real accounts and records outside the demo. Concurrent SQLite saves can wait or fail if another writer holds the lock. The [backup and restore guide](docs/m8-dependability-security/BACKUP_RESTORE.md) covers manual recovery to a saved copy.
+
+- [M9 release-candidate report](docs/m9-release-candidate/M9_Wittvolved.pdf)
+- [Clean-checkout verification](evidence/m9-verification.md)
+- [Maintainer guide](MAINTAINABILITY.md)
 
 ## Earlier milestones
 
